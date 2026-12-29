@@ -18,7 +18,7 @@ document.querySelectorAll('.frames a').forEach(a => a.addEventListener('click', 
   show(items.indexOf(a));
   view.showModal();
 }));
-document.querySelectorAll('.film').forEach(a => a.addEventListener('click', e => {
+document.querySelectorAll('.film[data-yt]').forEach(a => a.addEventListener('click', e => {
   if (!plain(e)) return;
   e.preventDefault();
   items = [];
