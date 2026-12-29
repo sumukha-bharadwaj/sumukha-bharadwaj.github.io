@@ -34,7 +34,10 @@ section{padding:clamp(56px,8vw,128px) var(--pad);scroll-margin-top:44px}
 .brands img[src*="djs"]{height:58px}
 @keyframes slide{to{transform:translateX(-25%)}}
 
-.films h2{color:var(--clay)}
+.films{scroll-margin-top:44px;padding:clamp(56px,8vw,128px) 0 clamp(28px,4vw,64px)}
+.films h2{color:var(--clay);padding:0 var(--pad);margin:0}
+.films section{padding-block:clamp(28px,4vw,60px)}
+.films h3{font-size:clamp(2.5rem,5.4vw,4.8rem);margin-bottom:.35em}
 .film{display:block;scroll-margin-top:60px}
 .shot{position:relative;display:block;overflow:hidden}
 .shot img{aspect-ratio:16/9;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
@@ -43,17 +46,15 @@ section{padding:clamp(56px,8vw,128px) var(--pad);scroll-margin-top:44px}
 .time::before{content:"";display:inline-block;border:6px solid transparent;border-left:10px solid;border-right:0;margin-right:9px;vertical-align:-1px}
 .ft{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin-top:14px}
 .ft strong{font:800 clamp(1.9rem,3vw,2.7rem)/1 var(--bill)}
-.lead .ft strong{font-size:clamp(2.6rem,6vw,5rem)}
+.lead .ft strong{font-size:clamp(2.1rem,4vw,3.4rem)}
 .ft em{font-style:normal;font-weight:600;color:var(--clay)}
 .fd{display:block;max-width:56ch}
 .rest{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,4.5vw,72px) clamp(16px,2.4vw,40px);margin-top:clamp(40px,5vw,80px)}
 
-.concept{background:var(--ink);color:#fff}
 .concept .film{max-width:560px}
 .concept .film+.film{margin-top:clamp(36px,4.5vw,72px)}
 .concept .shot img{aspect-ratio:404/316}
-.concept .ft em{color:#f2a988}
-@media(min-width:901px){.concept .film{max-width:none;display:grid;grid-template-columns:minmax(0,560px) 1fr;grid-template-rows:1fr auto;column-gap:clamp(24px,3.4vw,56px)}.concept .shot{grid-row:1/3}.concept .ft{align-self:end;margin:0 0 6px}.concept .ft strong{font-size:clamp(2.6rem,5vw,4.4rem)}}
+@media(min-width:901px){.concept .film{max-width:none;display:grid;grid-template-columns:minmax(0,560px) 1fr;grid-template-rows:1fr auto;column-gap:clamp(24px,3.4vw,56px)}.concept .shot{grid-row:1/3}.concept .ft{align-self:end;margin:0 0 6px}.concept .ft strong{font-size:clamp(2.1rem,4vw,3.4rem)}}
 .set{color:#fff}
 .set header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 28px;margin-bottom:clamp(20px,3vw,44px)}
 .set h3{font-size:clamp(3rem,8vw,7.4rem)}
