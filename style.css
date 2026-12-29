@@ -122,6 +122,10 @@ section{padding:clamp(56px,8vw,128px) var(--pad);scroll-margin-top:44px}
 .links a{font-weight:600;padding:10px 0;font-size:1.05rem;text-decoration:underline;text-underline-offset:5px}
 .links a:hover{text-decoration-thickness:3px}
 
+.totop{position:fixed;z-index:4;right:clamp(14px,2vw,28px);bottom:calc(clamp(14px,2vw,28px) + env(safe-area-inset-bottom));display:grid;place-items:center;width:52px;height:52px;background:var(--ink);color:#fff;border:2px solid #fff;transition:opacity .2s,visibility .2s}
+.totop:hover{background:var(--clay)}
+.totop.off{opacity:0;visibility:hidden}
+
 dialog{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:#0b1010;color:#fff}
 dialog[open]{display:grid;grid-template-rows:auto 1fr auto}
 dialog button{font:600 1rem "Sofia Sans",sans-serif;color:#fff;background:none;border:0;padding:14px var(--pad);min-height:48px;cursor:pointer}

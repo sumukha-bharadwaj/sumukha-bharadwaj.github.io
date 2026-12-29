@@ -119,6 +119,7 @@ page = f'''<!DOCTYPE html>
 <h3>WhatsApp Sumukha</h3><div class="wa">{whatsapp}</div>
 <p class="links"><a href="{LI}" target="_blank" rel="noopener">Message on LinkedIn</a><a href="{IG}" target="_blank" rel="noopener">See more on Instagram</a><a href="https://www.behance.net/summibharadwaj" target="_blank" rel="noopener">Full archive on Behance</a></p></div></div></section>
 </main>
+<a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 21V4M4 12l8-8 8 8"/></svg></a>
 <dialog id="view"><button class="x" aria-label="Close">Close</button><div class="stage"></div><div class="bar"><button class="prev">Previous</button><span class="cap" aria-live="polite"></span><button class="next">Next</button></div></dialog>
 <script src="script.js"></script></body></html>'''
 (ROOT/"index.html").write_text(page, encoding="utf-8")

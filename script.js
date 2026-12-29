@@ -84,3 +84,7 @@ addEventListener('hashchange', () => openFor(location.hash)?.scrollIntoView());
 fold.addEventListener('focusin', e => {
   if (fold.classList.contains('shut') && e.target.getBoundingClientRect().top > fold.getBoundingClientRect().bottom - 40) setFold(false);
 });
+
+// The back-to-top arrow shows once the opening screen has scrolled away.
+const toTop = document.querySelector('.totop');
+new IntersectionObserver(([e]) => toTop.classList.toggle('off', e.isIntersecting)).observe(document.querySelector('.hero'));
