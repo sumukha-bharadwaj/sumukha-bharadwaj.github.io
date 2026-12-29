@@ -18,17 +18,18 @@ document.querySelectorAll('.frames a').forEach(a => a.addEventListener('click', 
   show(items.indexOf(a));
   view.showModal();
 }));
-document.querySelectorAll('.film[data-yt]').forEach(a => a.addEventListener('click', e => {
+document.querySelectorAll('.film[data-yt], .film[data-vimeo]').forEach(a => a.addEventListener('click', e => {
   if (!plain(e)) return;
   e.preventDefault();
   items = [];
   const f = document.createElement('iframe');
-  f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0`;
-  f.title = a.dataset.title; f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true;
+  const vm = a.dataset.vimeo;
+  f.src = vm ? `https://player.vimeo.com/video/${vm}?title=0&byline=0&portrait=0&autoplay=1` : `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0`;
+  f.title = a.dataset.title; f.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture'; f.allowFullscreen = true;
   f.referrerPolicy = 'strict-origin-when-cross-origin';
   stage.replaceChildren(f);
   const l = document.createElement('a');
-  l.href = a.href; l.target = '_blank'; l.rel = 'noopener'; l.textContent = 'Watch on YouTube';
+  l.href = a.href; l.target = '_blank'; l.rel = 'noopener'; l.textContent = vm ? 'Watch on Vimeo' : 'Watch on YouTube';
   cap.replaceChildren(l);
   view.classList.add('filmview');
   view.showModal();
