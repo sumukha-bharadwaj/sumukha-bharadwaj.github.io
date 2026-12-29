@@ -9,12 +9,12 @@ IG = "https://www.instagram.com/summi_bharadwaj/"
 POST = "https://www.linkedin.com/feed/update/urn:li:activity:"
 
 FILMS = [
+ ("21UYvy6_iic", "Launching Genloop", "1:50", "Genloop, with Wolfram Laboratories", "Shot on Sony Burano with Cooke SP3 lenses."),
  ("u1df5MblC-E", "Mission SANA", "3:00", "Red Balloon Aerospace", "Launch day for India’s first super pressure balloon, 27 May 2026."),
  ("yKpAK-e-eUE", "Drone drop test", "1:39", "Inbound Aerospace, with Wolfram Laboratories", "A parachute drop from a drone, out in the field."),
  ("2Dvqfh06HnA", "Ananth, Bengaluru", "3:33", "Ananth Technologies, with Wolfram Laboratories", "Inside the Bengaluru facility, with the founder’s interview."),
  ("IEkJMwbr8dA", "Launch readiness", "2:08", "Red Balloon Aerospace", "The full rehearsal, two weeks before SANA flew."),
  ("XaQjxk0Q7-c", "Rocket Nimbus", "3:14", "DJS Impulse", "A documentary on a student team and their first rocket."),
- ("21UYvy6_iic", "Launching Genloop", "1:50", "Genloop, with Wolfram Laboratories", "Shot on Sony Burano with Cooke SP3 lenses."),
  ("Ng8mvrNF5n8", "Welcome to Red Balloon", "0:38", "Red Balloon Aerospace", "Inside the facility where the balloon was built by hand."),
 ]
 SETS = [
@@ -53,7 +53,7 @@ def img(n, alt, eager=False):
 def credits(cr): return '<p class="billing">' + ' '.join(f'<span><small>{e(a)}</small> {e(b)}</span>' for a, b in cr) + '</p>'
 def film(f, lead=False):
     i, t, d, c, x = f
-    return f'''<a id="{'sana' if lead else 'film-'+i}" class="film{' lead' if lead else ''}" href="https://www.youtube.com/watch?v={i}" data-yt="{i}" data-title="{e(t)}">
+    return f'''<a id="{'sana' if i == 'u1df5MblC-E' else 'film-'+i}" class="film{' lead' if lead else ''}" href="https://www.youtube.com/watch?v={i}" data-yt="{i}" data-title="{e(t)}">
 <span class="shot">{img("yt-"+i, f"Still from {t}")}<b class="time">{d}</b></span>
 <span class="ft"><strong>{e(t)}</strong><em>{e(c)}</em></span><span class="fd">{e(x)}</span></a>'''
 def group(s, kind):
@@ -98,7 +98,8 @@ page = f'''<!DOCTYPE html>
 <main>
 <div class="hero"><div class="strip">{hero}</div><h1>Sumukha Bharadwaj</h1><p>Director of photography, Bengaluru</p></div>
 <div class="brands" role="region" aria-label="Brands and teams Sumukha has worked with"><div class="track">{logos}</div></div>
-<section class="films" id="films"><h2>Corporate</h2>{film(FILMS[0], True)}<div class="rest">{''.join(film(f) for f in FILMS[1:])}{ad}</div></section>
+<section class="films" id="films"><h2>Corporate</h2>{film(FILMS[0], True)}<div class="rest">{''.join(film(f) for f in FILMS[1:])}</div></section>
+<section class="concept" id="concept"><h2>Concept ads</h2>{ad}</section>
 <div id="portraits"><h2 class="vh">Portraits</h2><div class="fold" id="fold">{''.join(group(s,"tall") for s in SETS)}
 <section class="wall"><h3>More portraits</h3><div class="mason">{wall}</div><p class="more"><a href="https://www.behance.net/summibharadwaj" target="_blank" rel="noopener">See every project on Behance</a></p></section></div>
 <p class="seemore" hidden><button aria-controls="fold">See more</button></p></div>
