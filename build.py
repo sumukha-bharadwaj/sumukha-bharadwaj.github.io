@@ -64,7 +64,7 @@ def group(s, kind):
     return f'<section class="set {kind} {s["id"]}" id="{s["id"]}" data-title="{e(s["title"])}"><header><h3{lang}>{e(s["title"])}</h3>{sub}</header><div class="frames n{len(s["imgs"])}">{frames}</div>{credits(s["cr"])}{more}</section>'
 
 wall = ''.join(f'<a href="{BE}{u}" target="_blank" rel="noopener">{img(n, t)}<span>{e(t)}</span></a>' for n, t, u in WALL)
-ad = f'''<a class="film" href="{BE}249547433/Mock-AD-shoot" target="_blank" rel="noopener"><span class="shot">{img("ad","Mixer grinder and jars lit against a dark set")}<b class="time">Behance</b></span><span class="ft"><strong>Silencio mixer</strong><em>Concept ad</em></span><span class="fd">A practice product commercial, not a client commission.</span></a>'''
+ad = f'''<a class="film lead" href="{BE}249547433/Mock-AD-shoot" target="_blank" rel="noopener"><span class="shot">{img("ad","Mixer grinder and jars lit against a dark set")}<b class="time">Behance</b></span><span class="ft"><strong>Silencio mixer</strong><em>Concept ad</em></span><span class="fd">A practice commercial, not a client commission. Cinematography: Vijay VR Nambiar and Sumukha Bharadwaj</span></a>'''
 adaptation = f'''<a class="film lead" href="https://vimeo.com/1258475826" data-vimeo="1258475826" data-title="Savaari"><span class="shot">{img("vm-1258475826","Auto driver in his yellow auto, seen from the side through a doorway")}<b class="time">14:43</b></span><span class="ft"><strong>Savaari</strong><em>Short film</em></span><span class="fd">Director of photography: Sumukha Bharadwaj</span></a>'''
 documentary = f'''<a class="film lead" href="https://www.youtube.com/watch?v=0DHr04xYv6s" data-yt="0DHr04xYv6s" data-title="ALAI"><span class="shot">{img("yt-0DHr04xYv6s","Surfer in a yellow shirt riding a breaking wave, seen from above")}<b class="time">13:59</b></span><span class="ft"><strong>ALAI</strong><em>Surfing</em></span><span class="fd">Director of photography: Sumukha Bharadwaj</span></a>'''
 # (logo file, name shown beside it or None, full name, where it links)
@@ -90,8 +90,9 @@ reels = ''.join(f'<a href="{POST}{u}/" target="_blank" rel="noopener"><video src
 page = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sumukha Bharadwaj, Director of Photography</title>
-<meta name="description" content="Films, portraits and places shot by Sumukha Bharadwaj, a freelance director of photography in Bengaluru.">
-<meta property="og:title" content="Sumukha Bharadwaj, Director of Photography"><meta property="og:image" content="img/yt-u1df5MblC-E.jpg">
+<meta name="description" content="Films, portraits and real estate shot by Sumukha Bharadwaj, a freelance director of photography in Bengaluru.">
+<link rel="canonical" href="https://sumukha-bharadwaj.github.io/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://sumukha-bharadwaj.github.io/"><meta property="og:title" content="Sumukha Bharadwaj, Director of Photography"><meta property="og:description" content="Films, portraits and real estate, shot in Bengaluru."><meta property="og:image" content="https://sumukha-bharadwaj.github.io/img/yt-u1df5MblC-E.jpg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/avatar.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600&family=Sofia+Sans+Extra+Condensed:wght@500;800&family=Noto+Sans+Kannada:wght@700&display=swap" rel="stylesheet">
@@ -102,7 +103,7 @@ page = f'''<!DOCTYPE html>
 <div class="brands" role="region" aria-label="Brands and teams Sumukha has worked with"><div class="track">{logos}</div></div>
 <div class="films" id="films"><h2>Films</h2>
 <section id="corporate"><h3>Corporate</h3>{film(FILMS[0], True)}<div class="rest">{''.join(film(f) for f in FILMS[1:])}</div></section>
-<section class="concept" id="concept"><h3>Concept ads</h3>{ad}</section>
+<section id="concept"><h3>Concept ads</h3>{ad}</section>
 <section id="adaptation"><h3>Adaptation</h3>{adaptation}</section>
 <section id="documentary"><h3>Documentary</h3>{documentary}</section></div>
 <div id="portraits"><h2 class="vh">Portraits</h2><div class="fold" id="fold">{''.join(group(s,"tall") for s in SETS)}
