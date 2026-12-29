@@ -55,3 +55,31 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     isIntersecting ? target.play().catch(() => {}) : target.pause()), { threshold: .3 });
   document.querySelectorAll('.row video').forEach(v => io.observe(v));
 }
+
+// Portraits start shortened; "See more" opens them all. Without JavaScript everything shows.
+const fold = document.getElementById('fold'), more = document.querySelector('.seemore button');
+function setFold(shut) {
+  fold.classList.toggle('shut', shut);
+  [...fold.children].forEach((s, i) => { s.inert = shut && i > 1; });
+  more.textContent = shut ? 'See more' : 'See less';
+  more.setAttribute('aria-expanded', !shut);
+}
+function openFor(hash) {
+  const t = hash.length > 1 && document.getElementById(hash.slice(1));
+  if (!t || !fold.contains(t) || !fold.classList.contains('shut')) return;
+  setFold(false);
+  return t;
+}
+more.parentElement.hidden = false;
+setFold(true);
+openFor(location.hash)?.scrollIntoView();
+more.onclick = () => {
+  const shut = !fold.classList.contains('shut');
+  setFold(shut);
+  if (shut) more.scrollIntoView({ behavior: 'instant', block: 'center' });
+};
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', () => openFor(a.hash)));
+addEventListener('hashchange', () => openFor(location.hash)?.scrollIntoView());
+fold.addEventListener('focusin', e => {
+  if (fold.classList.contains('shut') && e.target.getBoundingClientRect().top > fold.getBoundingClientRect().bottom - 40) setFold(false);
+});

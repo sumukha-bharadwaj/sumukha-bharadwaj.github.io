@@ -94,14 +94,15 @@ page = f'''<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600&family=Sofia+Sans+Extra+Condensed:wght@500;800&family=Noto+Sans+Kannada:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"></head><body>
-<nav><a href="#films">Corporate</a><a href="#portraits">Portraits</a><a href="#places">Places</a><a href="#reels">Reels</a><a href="#contact">Contact</a></nav>
+<nav><a href="#films">Corporate</a><a href="#portraits">Portraits</a><a href="#places">Real estate</a><a href="#reels">Reels</a><a href="#contact">Contact</a></nav>
 <main>
 <div class="hero"><div class="strip">{hero}</div><h1>Sumukha Bharadwaj</h1><p>Director of photography, Bengaluru</p></div>
 <div class="brands" role="region" aria-label="Brands and teams Sumukha has worked with"><div class="track">{logos}</div></div>
 <section class="films" id="films"><h2>Corporate</h2>{film(FILMS[0], True)}<div class="rest">{''.join(film(f) for f in FILMS[1:])}{ad}</div></section>
-<div id="portraits"><h2 class="vh">Portraits</h2>{''.join(group(s,"tall") for s in SETS)}
+<div id="portraits"><h2 class="vh">Portraits</h2><div class="fold" id="fold">{''.join(group(s,"tall") for s in SETS)}
 <section class="wall"><h3>More portraits</h3><div class="mason">{wall}</div><p class="more"><a href="https://www.behance.net/summibharadwaj" target="_blank" rel="noopener">See every project on Behance</a></p></section></div>
-<div id="places"><h2 class="vh">Places</h2>{''.join(group(s,"wide") for s in PLACES)}</div>
+<p class="seemore" hidden><button aria-controls="fold">See more</button></p></div>
+<div id="places"><h2 class="vh">Real estate</h2>{''.join(group(s,"wide") for s in PLACES)}</div>
 <section class="reels" id="reels"><h2>Reels</h2><div class="row">{reels}</div></section>
 <section class="training" id="training"><h2>Trained at LV&nbsp;Prasad Film &amp;&nbsp;TV&nbsp;Academy</h2><div class="two"><p class="years">2021 to 2023</p>
 <p>Sumukha studied at LV Prasad before going freelance as a director of photography in August 2023. His training covered camera operation, short films, storytelling, writing, editing and post-production.</p></div></section>
