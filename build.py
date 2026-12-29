@@ -66,6 +66,7 @@ def group(s, kind):
 wall = ''.join(f'<a href="{BE}{u}" target="_blank" rel="noopener">{img(n, t)}<span>{e(t)}</span></a>' for n, t, u in WALL)
 ad = f'''<a class="film" href="{BE}249547433/Mock-AD-shoot" target="_blank" rel="noopener"><span class="shot">{img("ad","Mixer grinder and jars lit against a dark set")}<b class="time">Behance</b></span><span class="ft"><strong>Silencio mixer</strong><em>Concept ad</em></span><span class="fd">A practice product commercial, not a client commission.</span></a>'''
 adaptation = f'''<a class="film lead" href="https://vimeo.com/1258475826" data-vimeo="1258475826" data-title="Savaari"><span class="shot">{img("vm-1258475826","Auto driver in his yellow auto, seen from the side through a doorway")}<b class="time">14:43</b></span><span class="ft"><strong>Savaari</strong><em>Short film</em></span><span class="fd">Director of photography: Sumukha Bharadwaj</span></a>'''
+documentary = f'''<a class="film lead" href="https://www.youtube.com/watch?v=0DHr04xYv6s" data-yt="0DHr04xYv6s" data-title="ALAI"><span class="shot">{img("yt-0DHr04xYv6s","Surfer in a red shirt riding a wave in golden light")}<b class="time">13:59</b></span><span class="ft"><strong>ALAI</strong><em>Surfing</em></span><span class="fd">Director of photography: Sumukha Bharadwaj</span></a>'''
 # (logo file, name shown beside it or None, full name, where it links)
 BRANDS = [("redballoon.png","Red Balloon Aerospace","Red Balloon Aerospace","#sana"),("ananth.png",None,"Ananth Technologies","#film-2Dvqfh06HnA"),
  ("inbound.png",None,"Inbound Aerospace","#film-yKpAK-e-eUE"),("genloop.svg",None,"Genloop","#film-21UYvy6_iic"),("djs.jpg",None,"DJS Impulse","#film-XaQjxk0Q7-c"),
@@ -102,6 +103,7 @@ page = f'''<!DOCTYPE html>
 <section class="films" id="films"><h2>Corporate</h2>{film(FILMS[0], True)}<div class="rest">{''.join(film(f) for f in FILMS[1:])}</div></section>
 <section class="concept" id="concept"><h2>Concept ads</h2>{ad}</section>
 <section class="films" id="adaptation"><h2>Adaptation</h2>{adaptation}</section>
+<section class="films" id="documentary"><h2>Documentary</h2>{documentary}</section>
 <div id="portraits"><h2 class="vh">Portraits</h2><div class="fold" id="fold">{''.join(group(s,"tall") for s in SETS)}
 <section class="wall"><h3>More portraits</h3><div class="mason">{wall}</div><p class="more"><a href="https://www.behance.net/summibharadwaj" target="_blank" rel="noopener">See every project on Behance</a></p></section></div>
 <p class="seemore" hidden><button aria-controls="fold">See more</button></p></div>
